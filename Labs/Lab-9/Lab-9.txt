@@ -1,0 +1,42 @@
+Lab 9: The Smart Home App (Step-by-Step)
+
+Objective: Use the Blynk IoT platform to create a mobile app that controls the Wokwi ESP32 simulator using a "Virtual Pin".
+
+Step 1: Laptop Setup (Blynk Cloud)
+Go to blynk.cloud on your laptop and create a free account.
+A popup will ask you for a quick setup. Click Cancel to go to the main dashboard.
+On the left menu, click Templates (the grid icon). Click + New Template.
+Name it Smart Home. Hardware: ESP32. Connection Type: WiFi. Click Done.
+Click the Datastreams tab at the top.
+Click + New Datastream -> Virtual Pin.
+Name it Light Switch. Set Pin to V0. Data Type: Integer. Min: 0, Max: 1. Click Create.
+Click Save in the top right corner.
+Click Search (the magnifying glass on the left menu). Click + New Device.
+Choose From template -> Select Smart Home -> Click Create.
+A popup will appear with code starting with BLYNK_TEMPLATE_ID. Copy the BLYNK_AUTH_TOKEN string! Keep it safe.
+
+Step 2: Smartphone Setup (The Mobile App)
+Download the Blynk IoT app on your iPhone or Android.
+Log in with the same email and password you just used on your laptop.
+You will automatically see your Smart Home device on the screen! Tap it.
+Tap the Wrench/Settings Icon (top right) to edit the app layout.
+Tap the "+" button to add a widget. Choose Button.
+Tap the new Button to open its settings.
+Under Datastream, select Light Switch (V0). Change the Mode to SWITCH.
+Go back. Your app is ready!
+
+Step 3: Wokwi Setup & Library
+Open Wokwi (ESP32 MicroPython) and design your diagram.json.
+
+Click the "+" next to files and create a new file named BlynkLib.py (Capital B and L!).
+Go to this link: Raw BlynkLib Code
+Copy all the text and paste it into your BlynkLib.py file in Wokwi.
+
+Step 4: The MicroPython Code
+Write your main.py. Paste your Blynk Auth Token from Step 1.
+
+Step 5: Test the Mobile App!
+Click Play in Wokwi. Wait until the console says "System Ready!"
+Take out your real smartphone and open the Blynk app.
+Tap the big button you created.
+Watch the magic: The blue LED in the Wokwi web browser will instantly turn ON and OFF based on the button presses from your phone!
